@@ -1,78 +1,76 @@
-# raedat-perfect-backEnd
-## Starting Date: 7/5/2026
-## Completion Date : 14/5/2026
+# Ra'edat Website Redesign (Backend API)
 
+REST API for the Ra'edat website redesign. It handles authentication, bilingual page content (Arabic / English) that admins can edit and reorder, and the contact-message inbox.
 
-### By:
-* Rehab Mohammed - [LinkedIn](https://www.linkedin.com/in/reham-mohammed-alfarhan-b790322a4/) | [Github](https://github.com/rehabmohd03-beep)
-* Intisar Hussain - [LinkedIn](https://www.linkedin.com/in/intisar-abdulla67?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BYvGJL%2Bu1RjmH4XayFTfMnw%3D%3D) | [Github](https://github.com/intisarHJM)
-* Fatima BuSharar - [LinkedIn](https://www.linkedin.com/in/fatemabusharar/) | [Github]()
-* Fathy Soliman - [LinkedIn](https://www.linkedin.com/in/fathy-soliman/
-) | [Github](https://github.com/fat7y-1)
+**Frontend repository:** [raedat-perfect](https://github.com/fat7y-1/raedat-perfect)
 
+---
 
+## Tech Stack
 
+Node.js · Express · MongoDB · Mongoose · JWT · bcrypt · CORS · Morgan
 
+## API Endpoints
 
+🔒 = requires a valid JWT (admin)
 
+### Auth `/auth`
 
-### ***Description***
-#### Ra’edat Website Redesign is a team project that reimagines the Ra’edat website as a cleaner and more user friendly platform while highlighting the Baraha digital community. The project focuses on simplifying the frontend, improving usability, and adding admin customization features for styling and content management. Its purpose is to keep Ra’edat’s identity at the center while turning the website into a stronger gateway for users to join and engage with Baraha.
-***
+| Method | Route | Description |
+|---|---|---|
+| POST | `/sign-up` | Register a user |
+| POST | `/sign-in` | Sign in and receive a JWT |
+| GET | `/session` 🔒 | Check the current session |
+| PUT | `/update-password/:id` 🔒 | Change password |
+| POST | `/create-admin` 🔒 | Create a new admin account |
+| GET | `/:id` | Get a user by ID |
 
+### Content `/content`
 
-## 🔗 Frontend Repository
-The client-side application for this project can be found here:
-**[Ra'edat Frontend Repository](https://github.com/fat7y-1/raedat-perfect)**
+| Method | Route | Description |
+|---|---|---|
+| GET | `/` | Get all content |
+| GET | `/page/:page` | Get content for one page |
+| GET | `/:id` | Get one content block |
+| POST | `/` 🔒 | Add a content block |
+| PUT | `/reorder` 🔒 | Save a new order of sections (drag and drop) |
+| PUT | `/:id` 🔒 | Update a content block |
+| DELETE | `/:id` 🔒 | Delete a content block |
 
-### ***Technologies Used***
-* Node.js
-* Express.js
-* npm
-* MongoDB with Mongoose ODM
-* JWT , CORS middleware
-* React and Javascript
+Each content block stores its text in **both English and Arabic** (`header` / `headerAr`, `text` / `textAr`), plus an image and a layout type.
 
-***
+### Contact `/contact`
 
-### ***Getting Started***
+| Method | Route | Description |
+|---|---|---|
+| POST | `/` | Send a message from the Contact Us form |
+| GET | `/` 🔒 | List all messages |
+| PUT | `/read/:id` 🔒 | Mark a message as read / unread |
+| DELETE | `/:id` 🔒 | Delete a message |
 
-1. To be declared
-2. ..
+## Getting Started
 
+```bash
+git clone https://github.com/fat7y-1/raedat-perfect-backEnd.git
+cd raedat-perfect-backEnd
+npm install
+```
 
+Create a `.env` file:
 
-***
+```
+MONGODB_URI=your-mongodb-connection-string
+APP_SECRET=your-jwt-secret
+SALT_ROUNDS=12
+PORT=3000
+```
 
- **Planned Wireframe Illustration**
+Then run:
 
-   ![Planned Overview]()
+```bash
+npm run dev
+```
 
+## Team
 
-
-
-
-### ***Screenshots***
-
- **Final Project Design**
-  ![Home page - admin side]()
-
-
-
-   *This screenshots shows the final result of the project design.*
-
-
-***
-
-### ***Future Updates***
-- To be declared
-
-
-
-***
-
-### ***Credits***
-- General Assembly course materials and lessons
-- PrimeReact - UI component library
-
-***
+Built in one week (7–14 May 2026) by a team of four: Fathy Soliman, Rehab Mohammed, Intisar Hussain and Fatima BuSharar.
